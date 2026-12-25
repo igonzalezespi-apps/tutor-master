@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tutor para estudiar con poco tiempo</title>
+<style>
+:root{color-scheme:light dark;--fondo:#faf9f7;--caja:#fff;--texto:#1f2328;--suave:#5b636d;--linea:#dcdfe3;--acento:#1a56c4;--sobre:#fff;--bien:#1a7f37}
+@media (prefers-color-scheme:dark){:root{--fondo:#15171a;--caja:#1e2126;--texto:#e8eaed;--suave:#a5adb8;--linea:#343a42;--acento:#8ab4f8;--sobre:#10203a;--bien:#7ddc95}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 .5rem;text-wrap:balance}
+h2{font-size:1.2rem;margin:2.4rem 0 .6rem}
+p{margin:.5rem 0}
+.suave{color:var(--suave)}
+ol.pasos{list-style:none;margin:1.4rem 0;padding:0;display:grid;gap:14px}
+ol.pasos>li{background:var(--caja);border:1px solid var(--linea);border-radius:14px;padding:16px}
+ol.pasos strong{display:block;font-size:1.08rem}
+.boton{display:block;width:100%;min-height:52px;margin-top:12px;padding:13px 16px;border:2px solid var(--acento);border-radius:12px;background:var(--acento);color:var(--sobre);font-family:inherit;font-size:1.05rem;font-weight:600;line-height:1.3;text-align:center;text-decoration:none;cursor:pointer}
+.boton.claro{background:transparent;color:var(--acento)}
+.boton:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.aviso{min-height:1.6em;margin:.5rem 0 0;color:var(--bien);font-weight:600}
+textarea{width:100%;height:180px;margin-top:10px;padding:10px;border:1px solid var(--linea);border-radius:10px;background:var(--fondo);color:var(--texto);font:16px/1.4 ui-monospace,monospace}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:.8rem 0}
+dt{font-weight:700}
+dd{margin:0}
+ul{padding-left:1.2rem}
+li{margin:.45rem 0}
+a{color:var(--acento)}
+</style>
+</head>
+<body>
+<main>
+<h1>Tutor para estudiar con poco tiempo</h1>
+<p>Gemini te pregunta, te corrige y te dice qué toca hoy, usando solo tus apuntes. Una guía te ayuda a montarlo paso a paso: no tienes que saber cómo se hace.</p>
+
+<ol class="pasos">
+  <li>
+    <strong>1. Copia la guía</strong>
+    <button class="boton" type="button" data-copiar="1-guia.md">Copiar la guía</button>
+    <p class="aviso" role="status"></p>
+  </li>
+  <li>
+    <strong>2. Pégala en un chat nuevo de Gemini</strong>
+    Envíala tal cual. A partir de ahí, Gemini te dice a dónde ir y qué pulsar.
+    <a class="boton claro" href="https://gemini.google.com/app" target="_blank" rel="noopener">Abrir Gemini</a>
+  </li>
+  <li>
+    <strong>3. Vuelve aquí cuando la guía te lo pida</strong>
+    Este otro texto es para tu cuaderno. Todavía no lo necesitas.
+    <button class="boton claro" type="button" data-copiar="2-tutor.md">Copiar el tutor</button>
+    <p class="aviso" role="status"></p>
+  </li>
+</ol>
+<p class="suave">Puedes empezar en el móvil. Para crear el cuaderno y subir archivos va mejor un ordenador.</p>
+
+<h2>Cuando ya esté montado</h2>
+<p>Abre tu cuaderno y escribe una palabra:</p>
+<dl>
+  <dt>hoy</dt><dd>Sesión de unos 15 minutos.</dd>
+  <dt>mínimo</dt><dd>Una pregunta fácil, para los días malos. Cuenta como día cumplido.</dd>
+  <dt>tema…</dt><dd>Se centra en lo que digas, por ejemplo «tema antibióticos».</dd>
+  <dt>simulacro</dt><dd>Examen de prueba. Uno cada semana o dos.</dd>
+  <dt>dímelo</dt><dd>La respuesta, sin más pistas.</dd>
+  <dt>material</dt><dd>Has subido algo nuevo y quieres que lo mire.</dd>
+  <dt>mapa</dt><dd>Qué temas caen más.</dd>
+  <dt>plan</dt><dd>Qué toca cada semana hasta el examen.</dd>
+  <dt>fin</dt><dd>Resume qué has fallado y qué toca después.</dd>
+</dl>
+<p>De camino, puedes escuchar un audio de un tema que ya hayas visto: en la app, <b>Studio</b> y <b>Resumen de audio</b>. En <b>Tarjetas didácticas</b> puedes repetir solo las que falles.</p>
+
+<h2>Antes de fiarte</h2>
+<ul>
+  <li><b>Se equivoca y se deja cosas.</b> Con una dosis, una cifra o una norma, abre la cita y míralo.</li>
+  <li><b>Mide tu nivel con exámenes reales.</b> Los que inventa pueden ser más fáciles.</li>
+  <li><b>Sirve para aprobar, no para atender a pacientes.</b></li>
+  <li><b>No subas datos de pacientes ni documentos del trabajo</b>, y mira si tu centro permite subir su material a una IA.</li>
+  <li><b>No pulses el pulgar arriba o abajo</b> en las respuestas: si lo haces, personas de Google pueden leer lo que has subido.</li>
+</ul>
+
+<h2>Si algo falla</h2>
+<ul>
+  <li><b>La guía se lía:</b> abre otro chat, pega la guía otra vez y dile por qué paso ibas.</li>
+  <li><b>El tutor no recuerda la última sesión:</b> pega el resumen que sale con «fin».</li>
+  <li><b>Has llegado al límite:</b> se recarga cada pocas horas y tiene un tope semanal. Los audios y los vídeos pueden gastar más que las preguntas.</li>
+</ul>
+</main>
+<script>
+document.querySelectorAll('[data-copiar]').forEach(function (boton) {
+  var aviso = boton.parentElement.querySelector('.aviso');
+  var ruta = boton.dataset.copiar;
+  var texto = null;
+  function cargar() {
+    return fetch(ruta).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then(function (t) { texto = t; });
+  }
+  function mostrar() {
+    var caja = boton.parentElement.querySelector('textarea');
+    if (!caja) {
+      caja = document.createElement('textarea');
+      caja.readOnly = true;
+      caja.setAttribute('aria-label', 'Texto para copiar');
+      boton.parentElement.appendChild(caja);
+    }
+    caja.value = texto;
+    caja.focus();
+    caja.setSelectionRange(0, texto.length);
+    aviso.textContent = 'No se ha copiado solo. Selecciona todo el texto y cópialo.';
+  }
+  function copiar() {
+    if (!navigator.clipboard) { mostrar(); return; }
+    navigator.clipboard.writeText(texto).then(function () {
+      aviso.textContent = 'Copiado. Ya puedes pegarlo.';
+    }, mostrar);
+  }
+  cargar().catch(function () {});
+  boton.addEventListener('click', function () {
+    aviso.textContent = '';
+    if (texto !== null) { copiar(); return; }
+    cargar().then(mostrar, function () {
+      aviso.textContent = 'No se ha podido cargar. Recarga la página y prueba otra vez.';
+    });
+  });
+});
+</script>
+</body>
+</html>
