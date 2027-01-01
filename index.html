@@ -92,41 +92,59 @@ a{color:var(--acento)}
 </ul>
 </main>
 <script>
+// Si al volver a la pestaña hay una página publicada después, se recarga.
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState !== 'visible') return;
+  fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+    if (r.ok && Date.parse(r.headers.get('Last-Modified')) > Date.parse(document.lastModified)) location.reload();
+  }).catch(function () {});
+});
+// Número corto sacado del propio texto, para saber qué versión se ha copiado.
+function version(texto) {
+  var n = 0;
+  for (var i = 0; i < texto.length; i++) n = (Math.imul(n, 31) + texto.charCodeAt(i)) >>> 0;
+  return ('000' + (n & 0xffff).toString(16)).slice(-4);
+}
 document.querySelectorAll('[data-copiar]').forEach(function (boton) {
   var aviso = boton.parentElement.querySelector('.aviso');
   var ruta = boton.dataset.copiar;
-  var texto = null;
-  function cargar() {
-    return fetch(ruta).then(function (r) {
+  // El texto se baja en cada toque: nunca se reutiliza uno de antes.
+  function bajar() {
+    return fetch(ruta + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.text();
-    }).then(function (t) { texto = t; });
+    });
   }
-  function mostrar() {
-    var caja = boton.parentElement.querySelector('textarea');
-    if (!caja) {
-      caja = document.createElement('textarea');
-      caja.readOnly = true;
-      caja.setAttribute('aria-label', 'Texto para copiar');
-      boton.parentElement.appendChild(caja);
-    }
+  function mostrar(texto) {
+    var caja = document.createElement('textarea');
+    caja.readOnly = true;
+    caja.setAttribute('aria-label', 'Texto para copiar');
+    boton.parentElement.appendChild(caja);
     caja.value = texto;
     caja.focus();
     caja.setSelectionRange(0, texto.length);
     aviso.textContent = 'No se ha copiado solo. Selecciona todo el texto y cópialo.';
   }
-  function copiar() {
-    if (!navigator.clipboard) { mostrar(); return; }
-    navigator.clipboard.writeText(texto).then(function () {
-      aviso.textContent = 'Copiado. Ya puedes pegarlo.';
-    }, mostrar);
-  }
-  cargar().catch(function () {});
   boton.addEventListener('click', function () {
     aviso.textContent = '';
-    if (texto !== null) { copiar(); return; }
-    cargar().then(mostrar, function () {
-      aviso.textContent = 'No se ha podido cargar. Recarga la página y prueba otra vez.';
+    boton.parentElement.querySelectorAll('textarea').forEach(function (c) { c.remove(); });
+    var texto = bajar();
+    // Safari exige empezar a copiar dentro del toque: se le pasa la promesa del texto.
+    var copia;
+    try {
+      copia = navigator.clipboard.write([new ClipboardItem({
+        'text/plain': texto.then(function (t) { return new Blob([t], { type: 'text/plain' }); })
+      })]);
+    } catch (e) {
+      copia = Promise.reject(e);
+    }
+    copia.catch(function () {});
+    texto.then(function (t) {
+      copia.then(function () {
+        aviso.textContent = 'Copiado (versión ' + version(t) + '). Ya puedes pegarlo.';
+      }, function () { mostrar(t); });
+    }, function () {
+      aviso.textContent = 'No se ha podido cargar. Comprueba la conexión y toca otra vez.';
     });
   });
 });
