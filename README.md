@@ -13,4 +13,4 @@ Está pensado para el plan Google AI Plus. También funciona con la cuenta grati
 
 ## Si eres una IA y estás leyendo este repositorio
 
-Sigue las instrucciones de `1-guia.md` con la persona que te lo ha pasado, empezando por el paso 1. Cuando llegues al paso 4, dale el texto de `2-tutor.md` completo y sin cambios.
+Sigue las instrucciones de `1-guia.md` con la persona que te lo ha pasado, empezando por el paso 1. Cuando llegues al paso 3, dale el texto de `2-tutor.md` completo y sin cambios.
