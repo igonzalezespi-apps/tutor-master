@@ -5,10 +5,11 @@ permissions:
 jobs:
   pagina:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.66.1
+      - run: node "$RUNNER_TEMP/node_modules/playwright-core/cli.js" install --with-deps webkit
       - run: NODE_PATH="$RUNNER_TEMP/node_modules" node .github/comprobar.js
